@@ -31,4 +31,10 @@ fragment userFields on User {
             country
         }
     }
+    aiModelVariables {
+      modelName,
+      modelVersion,
+      name,
+      value
+    }
 }

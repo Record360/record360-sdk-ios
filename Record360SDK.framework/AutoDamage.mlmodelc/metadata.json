@@ -20,7 +20,7 @@
         "formattedType" : "MultiArray (Float32)",
         "shortDescription" : "",
         "shape" : "[]",
-        "name" : "var_1376",
+        "name" : "var_1298",
         "type" : "MultiArray"
       }
     ],
@@ -45,7 +45,7 @@
       "name" : "MLModelType_neuralNetwork"
     },
     "userDefinedMetadata" : {
-      "com.github.apple.coremltools.conversion_date" : "2026-09-15",
+      "com.github.apple.coremltools.conversion_date" : "2026-12-14",
       "com.github.apple.coremltools.source" : "torch==2.11.0",
       "com.github.apple.coremltools.version" : "9.0",
       "com.github.apple.coremltools.source_dialect" : "TorchScript"
