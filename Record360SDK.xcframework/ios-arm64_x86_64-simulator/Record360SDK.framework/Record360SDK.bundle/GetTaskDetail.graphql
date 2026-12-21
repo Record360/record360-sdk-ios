@@ -1,0 +1,6 @@
+query($id: ID!) {
+    task(id: $id) {
+        ...taskFields,
+        ...taskDetailFields
+    }
+}

@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/cocoapods/v/Record360SDK.svg?style=flat)](http://cocoapods.org/pods/Record360SDK)
+[![Release](https://img.shields.io/github/v/tag/Record360/record360-sdk-ios?label=release&style=flat)](https://github.com/Record360/record360-sdk-ios/tags)
 
 Record360 iOS SDK
 ==================
@@ -7,11 +7,12 @@ Record360 iOS SDK
 
 # Introduction
 
-The Record360SDK.framework is a Cocoa framework that allows mobile clients to leverage [Record360](https://www.record360.com).  This allows the client to track and record the condition of assets using the Record360 workflow.  An account with Record360 is required.  Please contact sales@record360.com for details.
+Record360SDK.xcframework is a Cocoa framework that allows mobile clients to leverage [Record360](https://www.record360.com).  This allows the client to track and record the condition of assets using the Record360 workflow.  An account with Record360 is required.  Please contact sales@record360.com for details.
 
 # Requirements
 
--   iOS 14.0 or later
+-   iOS 15.0 or later
+-   CocoaPods 1.10 or later (for CocoaPods installs)
 
 # Example
 
@@ -27,26 +28,62 @@ This SDK is not compatible with dark mode.  Please add the **Appearance** proper
 
 # Installation with CocoaPods
 
-Record360 SDK can be installed using CocoaPods. CocoaPods is a dependency manager that automates the process of integrating 3rd-party libraries into your projects.  If you do not have CocoaPods, please see [CocoaPods](http://cocoapods.org) for details on how to install it.
+Record360 SDK is installed with [CocoaPods](https://cocoapods.org), directly from this GitHub repository. If you do not have CocoaPods, see [CocoaPods](https://cocoapods.org) for how to install it.
+
+> **Note:** The CocoaPods trunk is now read-only, so new Record360SDK versions are not published there. Versions up to 4.25.0 remain available from trunk; 4.25.2 and later are only available from this repository. Use the `:git` form below for all new integrations.
 
 ### Podfile
 
-Create a Podfile in your Xcode project directory with the following lines.
-    
+Add the SDK to your Podfile, pinned to a release tag:
+
 ```ruby
-platform :ios, '14.0'
+platform :ios, '15.0'
 use_frameworks!
 
-pod 'Record360SDK', '~> 4.25.2'
+target 'YourApp' do
+  pod 'Record360SDK', :git => 'https://github.com/Record360/record360-sdk-ios.git', :tag => '4.25.3'
+end
 ```
 
-From the command line execute `pod install` to add the Record360SDK.
+Then run `pod install`. The SDK's own dependencies (Realm, CocoaLumberjack and others) still install from the CocoaPods trunk automatically.
+
+Available versions are listed on the [tags page](https://github.com/Record360/record360-sdk-ios/tags). Always pin to a tag rather than a branch, so builds are reproducible.
+
+### Updating
+
+Change the `:tag` value to the new version and run `pod update Record360SDK`. Version operators such as `~>` do not apply to `:git` dependencies.
+
+### Migrating from a trunk install
+
+Replace your existing line, for example:
+
+```ruby
+pod 'Record360SDK', '~> 4.25.0'
+```
+
+with the `:git` form above, then run `pod update Record360SDK`.
+
+### Upgrading to 4.25.3: Apple silicon simulators
+
+Starting with 4.25.3, the SDK ships as `Record360SDK.xcframework` and runs natively on Apple silicon (arm64) simulators. If your Podfile excludes arm64 for the simulator, for example:
+
+```ruby
+config.build_settings["EXCLUDED_ARCHS[sdk=iphonesimulator*]"] = "arm64"
+```
+
+remove it. Otherwise simulator builds fail with `'Record360SDK/Record360.h' file not found`. Also remove any `EXCLUDED_ARCHS[sdk=iphonesimulator*]` entry from your app target's build settings.
 
 Note: If you want Drivers License verification functionality packed into the SDK, please contact us at sales@record360.com.
 
 # Installation without CocoaPods
 
-Record360 can provide the framework, contact support@record360.com for more information.
+Each release tag contains `Record360SDK.xcframework` at the root of this repository. To integrate it manually:
+
+1. Download the repository at the release tag, for example `https://github.com/Record360/record360-sdk-ios/archive/refs/tags/4.25.3.zip`.
+2. Drag `Record360SDK.xcframework` into your Xcode project and set it to **Embed & Sign** in your app target's **Frameworks, Libraries, and Embedded Content**.
+3. Add the SDK's dependencies at the versions listed in `Record360SDK.podspec` for that tag (Realm, CocoaLumberjack, Analytics, Segment-Amplitude and AppAuth), and link the system frameworks and libraries listed there.
+
+Because of those dependencies, CocoaPods is the recommended route. Contact support@record360.com if you need help with a manual integration.
 
 # Integrating Record360
 

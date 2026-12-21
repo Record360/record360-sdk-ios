@@ -1,0 +1,11 @@
+framework module Record360SDK {
+  umbrella header "Record360SDK-umbrella.h"
+
+  export *
+  module * { export * }
+}
+
+module Record360SDK.Swift {
+  header "Record360SDK-Swift.h"
+  requires objc
+}
