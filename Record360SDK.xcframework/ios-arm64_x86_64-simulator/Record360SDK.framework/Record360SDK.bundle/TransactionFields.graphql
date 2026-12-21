@@ -1,0 +1,18 @@
+fragment transactionFields on Transaction {
+    id
+    open
+    createdAt
+    department { id label }
+    inspections { nodes {
+        ...inspectionFields
+    }}
+    sequence
+    workflow { id
+        location {
+            id
+            name
+        }
+    }
+    workflowModules
+    returnModule
+}

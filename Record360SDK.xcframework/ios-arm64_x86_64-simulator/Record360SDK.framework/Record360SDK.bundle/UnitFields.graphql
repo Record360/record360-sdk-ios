@@ -1,0 +1,31 @@
+fragment unitFields on Unit {
+    commentLogs
+    drafts { nodes {
+        ...inspectionFields
+    } }
+    externalId
+    extended
+    id
+    transactions(department: $departmentId, open: $open) {
+        nodes {
+            ...transactionFields
+        }
+    }
+    vin
+    odometer
+    hours
+    hoursDecimal
+    category
+    description
+    condition
+    vehicle {
+        make
+        model
+        year
+    }
+    lastDecisivCaseId
+    lastDecisivCaseNumber
+    lastDecisivSrmAccount
+    lastDecisivRoNumber
+    lastDecisivCustomerName
+}

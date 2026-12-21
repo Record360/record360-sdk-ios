@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
 	s.name                  = 'Record360SDK'
-	s.version               = '4.25.2'
+	s.version               = '4.25.3'
 	s.summary               = 'Record360 SDK'
 	s.description           = <<-DESC
 		Record360 is a high-quality property condition reporting tool.  Use this SDK to integrate our damage documentation and dispute resolution tool.
@@ -27,8 +27,6 @@ Pod::Spec.new do |s|
 
 	s.ios.libraries = 'iconv', 'c++', 'z'
 
-	s.ios.vendored_frameworks = 'Record360SDK.framework'
-	s.pod_target_xcconfig = { 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'arm64' }
-	s.user_target_xcconfig = { 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'arm64' }
+	s.ios.vendored_frameworks = 'Record360SDK.xcframework'
 
 end

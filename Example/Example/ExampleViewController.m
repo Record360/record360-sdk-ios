@@ -177,7 +177,7 @@ NSString * const USER_ID_KEY = @"user_id";
 }
 
 // Notification when a transaction has failed to upload.  These come from the Record360 object.
-- (void)onInspectionUploadFailedForReferenceNumber:(NSString *)referenceNumber inspectionNonce:(NSString *)nonce withError:(NSError *)error {
+- (void)onInspectionUploadFailedForReferenceNumber:(NSString *)referenceNumber inspectionNonce:(NSString *)nonce error:(NSError *)error {
     NSString *message = [NSString stringWithFormat:@"An error occurred when uploading the transaction with reference number %@: %@", referenceNumber, error.localizedDescription];
     NSLog(@"%@", message);
     [self showDialogTitle:@"Transaction upload error" andMessage:message]; // If the Record360ViewController or progress dialog is loaded and showing, then this alert will not show.

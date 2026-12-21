@@ -1,0 +1,8 @@
+mutation UserAuthenticate($username:String!, $password:String!) {
+     authenticate(username: $username, password: $password) {
+         token
+         user {
+             ...userFields
+         }
+     }
+}
