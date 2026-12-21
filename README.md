@@ -97,13 +97,13 @@ Because of those dependencies, CocoaPods is the recommended route. Contact suppo
 
 2. Create a Record360 object that will display the Record360 Inspection Interface, handle inspection file uploads and provide information about upload progress events to a delegate.  Pass in the delegate to handle the inspection upload events.
    If you pass YES to allowUserToExitRecord360, then the SDK will surface a button that when tapped will call the Record360Delegate onSDKShouldExit method. Normally, your
-   implemenation of onSDKShouldExit would then dismiss the SDK View Controller.
+   implementation of onSDKShouldExit would then dismiss the SDK View Controller.
 
 ```objectivec    
-Record360 *record360 = [[Record360 alloc] initWithDelegate:self allowUserToExitRecord360:YES];
+Record360 *record360 = [[Record360 alloc] initWithDelegate:self allowUserToExitRecord360:YES error:nil];
 ```
 
-3. Add methods to host and dismiss the SDK View Controller.  The SDK exposes its sdkViewController property to your app.  This allows you to add the View Controller to your apps View Hiearchy in any way you wish.  Commensurately,
+3. Add methods to host and dismiss the SDK View Controller.  The SDK exposes its sdkViewController property to your app.  This allows you to add the View Controller to your apps View Hierarchy in any way you wish.  Commensurately,
    you will need to have a way to dismiss the View Controller (remove it from your view hierarchy).  This Example App includes two methods - hostSDKViewController and dismissSDKViewController - which you can use as is if you wish,
    along with a boolean property to help managing hosting the SDK View Controller. 
     
@@ -123,8 +123,7 @@ Record360 *record360 = [[Record360 alloc] initWithDelegate:self allowUserToExitR
 
 Here is an example that shows creating an identity with a user name and password, hosting the SDK View Controller, and then calling to launch the record360 interface:
 
-```objectivec   
-=
+```objectivec
 Record360Identity *identity = [[Record360Identity alloc] initWithUserName:@"testuser@record360.com" password:@"P@ssword!"];
 
 [self hostSDKViewController: ^{
@@ -162,12 +161,12 @@ Your class should now look something like this:
 
 @end
 
-@implementation
+@implementation MyApplicationViewController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    self.record360 = [[Record360 alloc] initWithDelegate:self allowUserToExitRecord360:YES];
+    self.record360 = [[Record360 alloc] initWithDelegate:self allowUserToExitRecord360:YES error:nil];
 }
 
 - (IBAction)loginButtonPressed:(UIButton *)sender {
@@ -189,7 +188,7 @@ Your class should now look something like this:
 
 ```
 
-5. If login is unsucessful, the SDK will call the delegate onFailedAuthentication method.  You will need to first dismiss the SDK View Controller.  For Example:
+5. If login is unsuccessful, the SDK will call the delegate onFailedAuthentication method.  You will need to first dismiss the SDK View Controller.  For Example:
  
 ```objectivec
 - (void)onFailedAuthentication:(NSError *)error {
@@ -199,7 +198,7 @@ Your class should now look something like this:
 }
 ```
 
-6. If login is sucessful, You may optionally persist the user's token and id for later logging the user in again without asking for their credentials.  For Example:
+6. If login is successful, You may optionally persist the user's token and id for later logging the user in again without asking for their credentials.  For Example:
 
 ```objectivec
 - (void)onSuccessfulAuthenticationWithToken:(NSString *)userToken andUserId:(NSString *)userId {
@@ -209,7 +208,7 @@ Your class should now look something like this:
 }
 ```
 
-7. After login and the completion or cancellation of the the inspection by the user, one of the Record360ViewController delegate methods will be called.
+7. After login and the completion or cancellation of the inspection by the user, one of the Record360Delegate methods will be called.
 
 ```objectivec
 - (void)onInspectionCompleteForReferenceNumber:(NSString *)refNum inspectionNonce:(NSString *)nonce record:(Record360InspectionRecord *)record;
@@ -226,7 +225,7 @@ Separately, the SDK calls `onSDKShouldExit` or `onSDKShouldRelaunch` exactly onc
 }
 ```
 
-6. If the inspection is uploading, implement the callbacks as specified by the Record360Delegate protocol.  When the Record360 object has finished uploading an inspection, one of the Record360Delegate methods will be called.
+8. If the inspection is uploading, implement the callbacks as specified by the Record360Delegate protocol.  When the Record360 object has finished uploading an inspection, one of the Record360Delegate methods will be called.
 
 ```objectivec
 - (void)onInspectionUploadedForReferenceNumber:(NSString *)refNum inspectionNonce:(NSString *)nonce record:(Record360InspectionRecord *)record;
@@ -241,10 +240,10 @@ This object handles inspection uploads.  If there are remaining inspections that
 Use the init method below to create a Record360 class:
 
 ```objectivec
-- (nonnull Record360 *)initWithDelegate:(nullable id <Record360Delegate>)delegate allowUserToExitRecord360:(BOOL)allowUserToExitRecord360;
+- (nonnull Record360 *)initWithDelegate:(nullable id <Record360Delegate>)delegate allowUserToExitRecord360:(BOOL)allowUserToExitRecord360 error:(NSError **)error;
 ```
 
-Get/Set the property below for the upload mode.  Options include online, offline or wifi-only.  In wifi-only mode, the inspections will be uploaded when a wifi network is available.
+Get/Set the property below for the upload mode.  Options include online, hybrid or wifi-only.  In wifi-only mode, the inspections will be uploaded when a wifi network is available.
 
 ```objectivec
 @property (nonatomic, assign) UploadMode uploadMode;
@@ -262,13 +261,13 @@ Use the method below to show a progress dialog UI over the passed in UIViewContr
 - (void)showProgressDialogOnViewController:(nonnull UIViewController *)rootViewController;
 ```
 
-Present the Record360 User Interaface:
+Present the Record360 User Interface:
 
 ```objectivec
 - (void)launchRecord360:(Record360Identity *)identity;
 ```
 
-Present the Record360 User Interaface, and navigate directly into the pre-inspection flow, allowing you to prefill a Unit's reference number, a department, a sequence, and field data to map into the new inspection.
+Present the Record360 User Interface, and navigate directly into the pre-inspection flow, allowing you to prefill a Unit's reference number, a department, a sequence, and field data to map into the new inspection.
 
 ```objectivec
 - (void)launchReferenceCapture:(nullable NSString *)referenceNumber
@@ -278,7 +277,7 @@ Present the Record360 User Interaface, and navigate directly into the pre-inspec
                       identity:(Record360Identity *)identity;
 ```
 
-Use one of the methods below to configure the Record360ViewController object to modify the workflow process.  Some of these settings are preset, while others are customizable.  See the [Record360Setting](#Record360Setting) section below for more details.
+Use one of the methods below to configure the Record360 object to modify the workflow process.  Some of these settings are preset, while others are customizable.  See the [Record360Setting](#Record360Setting) section below for more details.
 
 ```objectivec
 - (void)applySettings:(nonnull NSArray<Record360Setting *> *)settings;
@@ -386,8 +385,8 @@ Here is a list of settings and their possible values:
 extern NSString * const SETTING_UPLOAD_MODE;
 // Possible values
 extern NSString * const UPLOAD_MODE_ONLINE;
+extern NSString * const UPLOAD_MODE_HYBRID;
 extern NSString * const UPLOAD_MODE_WIFI_ONLY;
-extern NSString * const UPLOAD_MODE_OFFLINE;
 
 // Setting
 extern NSString * const SETTING_RESOLUTION;
